@@ -1,0 +1,30 @@
+{
+  "parent": "changed:null",
+  "titleId": "changed.ability_tree.latex.stability2",
+  "flavorId": "changed.ability_tree.latex.stability2.flavor",
+  "display": {
+	  "icon": "changed:textures/gui/nodes/stability2.png",
+	  "numeral": 2
+  },
+  "price": 1,
+
+  "missingEffects": [
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "minecraft:generic.max_health",
+      "method": "add",
+      "factor": -2.0
+    },
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "changed:transfur_damage",
+      "method": "add",
+      "factor": -1.0
+    },
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "changed:mining_speed",
+      "factor": -0.1
+    }
+  ]
+}

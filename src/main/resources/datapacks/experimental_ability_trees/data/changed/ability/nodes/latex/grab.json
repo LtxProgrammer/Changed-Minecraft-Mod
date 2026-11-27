@@ -1,0 +1,30 @@
+{
+  "parent": { "tree": "changed:latex" },
+  "titleId": "changed.ability_tree.latex.grab",
+  "flavorId": "changed.ability_tree.latex.grab.flavor",
+  "display": { "icon": "changed:textures/gui/nodes/grab.png" },
+  "price": {
+    "levels": 1,
+    "groupDiscountLevels": -1
+  },
+  "requirements": [
+    {
+      "type": "changed:is_not_entity",
+      "entities": [ "#changed:armless" ],
+      "explainId": "changed.ability_tree.latex.grab.bad_variant"
+    },
+    {
+      "type": "changed:is_not_variant",
+      "variants": [ "#changed:pup", "#changed:feral" ],
+      "explainId": "changed.ability_tree.latex.grab.bad_variant"
+    }
+  ],
+
+  "comment": "This node would grant the grab ability to the player, but not suiting",
+  "acquiredEffects": [
+    {
+      "type": "changed:unlock_active_ability",
+      "ability": "changed:grab_entity"
+    }
+  ]
+}

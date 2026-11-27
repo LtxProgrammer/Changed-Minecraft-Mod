@@ -1,0 +1,28 @@
+{
+  "parent": "changed:latex/grab",
+  "titleId": "changed.ability_tree.latex.absorption",
+  "flavorId": "changed.ability_tree.latex.absorption.flavor",
+  "display": { "icon": "changed:textures/gui/nodes/absorption.png" },
+  "price": {
+    "levels": 1,
+    "groupDiscountLevels": -1
+  },
+  "requirements": [
+    {
+      "type": "changed:is_not_variant",
+      "variants": [ "#changed:pup", "#changed:feral" ],
+      "explainId": "changed.ability_tree.latex.grab.bad_variant"
+    }
+  ],
+
+  "acquiredEffects": [
+    {
+      "type": "changed:enable_feature",
+      "feature": "changed:grab/absorption"
+    },
+    {
+      "type": "changed:unlock_active_ability",
+      "ability": "changed:switch_transfur_mode"
+    }
+  ]
+}

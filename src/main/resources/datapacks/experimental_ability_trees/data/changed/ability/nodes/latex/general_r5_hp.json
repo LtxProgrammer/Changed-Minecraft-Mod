@@ -1,0 +1,19 @@
+{
+	"parent": "changed:latex/general_r4_hp",
+	"titleId": "changed.ability_tree.latex.general.r5.hp",
+	"flavorId": "changed.ability_tree.latex.general.r5.hp.flavor",
+	"display": {
+		"numeral": 3
+	},
+	"price": {
+		"levels": 3,
+		"groupDiscountLevels": -1
+	},
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.max_health",
+			"factor": 1.1
+		}
+	]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "changed:null",
+  "titleId": "changed.ability_tree.latex.friendly_transfur",
+  "flavorId": "changed.ability_tree.latex.friendly_transfur.flavor",
+  "display": {
+	 "icon": "changed:textures/gui/nodes/friendly_transfur.png",
+	 "frame": "ultimate"
+  },
+  "price": {
+    "levels": 1,
+    "groupDiscountLevels": -1
+  },
+  "requirements": [
+    {
+      "type": "changed:is_not_entity",
+      "entities": [ "#changed:armless" ],
+      "explainId": "changed.ability_tree.latex.grab.bad_variant"
+    },
+    {
+      "type": "changed:is_not_variant",
+      "variants": [ "#changed:pup", "#changed:feral" ],
+      "explainId": "changed.ability_tree.latex.grab.bad_variant"
+    }
+  ],
+
+  "comment": "This node will allow the player to safe transfur a suited player, should they consent.",
+  "comment2": "Successfully safe transfurring another player will leave both players in a temporary weakened state.",
+  "acquiredEffects": [
+    {
+      "type": "changed:unlock_active_ability",
+      "ability": "changed:friendly_transfur"
+    }
+  ]
+}

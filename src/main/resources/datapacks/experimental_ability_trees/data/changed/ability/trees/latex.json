@@ -1,0 +1,19 @@
+{
+  "variants": [
+    "#changed:latex"
+  ],
+  "titleId": "changed.ability_tree.latex",
+  "flavorId": "changed.ability_tree.latex.flavor",
+  "flavorCompletedId": "changed.ability_tree.latex.mastered",
+  "pointEvents": [
+    {
+      "type": "changed:on_transfur_other",
+      "reward": 2
+    },
+    {
+      "type": "changed:time_as_variant",
+      "ticks": 2400,
+      "reward": 1
+    }
+  ]
+}

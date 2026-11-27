@@ -1,0 +1,24 @@
+{
+	"parent": "changed:latex/general_r2_speed",
+	"titleId": "changed.ability_tree.latex.general.r3.mining",
+	"flavorId": "changed.ability_tree.latex.general.r3.mining.flavor",
+	"display": {
+		"numeral": 1
+	},
+	"price": {
+		"levels": 2,
+		"groupDiscountLevels": -1,
+		"items": [{
+			"item": "minecraft:prismarine_crystals",
+			"groupDiscounted": true
+		}]
+	},
+
+	"missingEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "changed:mining_speed",
+			"factor": -0.02
+		}
+	]
+}

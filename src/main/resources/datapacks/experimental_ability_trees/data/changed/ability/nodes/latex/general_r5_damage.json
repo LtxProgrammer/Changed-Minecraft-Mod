@@ -1,0 +1,20 @@
+{
+	"parent": "changed:latex/general_r4_armor",
+	"titleId": "changed.ability_tree.latex.general.r5.damage",
+	"flavorId": "changed.ability_tree.latex.general.r5.damage.flavor",
+	"display": {
+		"numeral": 3
+	},
+	"price": {
+		"levels": 3,
+		"groupDiscountLevels": -1
+	},
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.attack_damage",
+			"method": "add",
+			"factor": 1.5
+		}
+	]
+}
