@@ -1,0 +1,13 @@
+{
+  "parent": "changed:digitigrade_mobility/r4_sprint",
+  "titleId": "changed.ability_tree.digitigrade_mobility.r5.hunger",
+  "flavorId": "changed.ability_tree.digitigrade_mobility.r5.hunger.flavor",
+  "display": { "numeral": 3 },
+  "price": {
+    "levels": 1
+  },
+
+  "comment": "give them hunger exhaustion reduction for walking and swimming",
+  "acquiredEffects": [
+  ]
+}

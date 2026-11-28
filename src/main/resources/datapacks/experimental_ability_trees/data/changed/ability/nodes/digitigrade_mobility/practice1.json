@@ -1,0 +1,33 @@
+{
+  "parent": { "tree": "changed:digitigrade_mobility" },
+  "titleId": "changed.ability_tree.practice1",
+  "flavorId": "changed.ability_tree.digitigrade_mobility.practice1.flavor",
+  "display": { "icon": { "item": "minecraft:leather_leggings" }, "numeral": 1 },
+  "price": {
+    "levels": 1,
+    "groupDiscountLevels": -1
+  },
+
+  "missingEffects": [
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "changed:sprint_speed",
+      "factor": -0.25
+    },
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "minecraft:generic.movement_speed",
+      "factor": -0.1
+    },
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "changed:sneak_speed",
+      "factor": -0.1
+    },
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "forge:swim_speed",
+      "factor": -0.15
+    }
+  ]
+}
