@@ -24,5 +24,13 @@
       "type": "changed:unlock_active_ability",
       "ability": "changed:switch_transfur_mode"
     }
+  ],
+  "missingEffects": [
+	{
+		"type": "changed:attribute_modifier",
+		"attribute": "changed:transfur_damage",
+		"method": "add",
+		"factor": -0.5
+	}
   ]
 }

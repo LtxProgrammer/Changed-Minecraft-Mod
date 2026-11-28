@@ -9,12 +9,12 @@
 		"levels": 3,
 		"groupDiscountLevels": -1
 	},
-	"acquiredEffects": [
+	"missingEffects": [
 		{
 			"type": "changed:attribute_modifier",
 			"attribute": "minecraft:generic.attack_damage",
 			"method": "add",
-			"factor": 1.5
+			"factor": -2.5
 		}
 	]
 }

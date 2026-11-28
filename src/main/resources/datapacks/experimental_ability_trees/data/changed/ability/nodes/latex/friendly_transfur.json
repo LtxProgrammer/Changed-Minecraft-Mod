@@ -1,5 +1,5 @@
 {
-  "parent": "changed:null",
+  "parent": "changed:latex/replication_r4_tf",
   "titleId": "changed.ability_tree.latex.friendly_transfur",
   "flavorId": "changed.ability_tree.latex.friendly_transfur.flavor",
   "display": {
@@ -7,8 +7,7 @@
 	 "frame": "ultimate"
   },
   "price": {
-    "levels": 1,
-    "groupDiscountLevels": -1
+    "levels": 1
   },
   "requirements": [
     {

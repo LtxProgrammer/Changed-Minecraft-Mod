@@ -3,10 +3,7 @@
   "titleId": "changed.ability_tree.latex.grab",
   "flavorId": "changed.ability_tree.latex.grab.flavor",
   "display": { "icon": "changed:textures/gui/nodes/grab.png" },
-  "price": {
-    "levels": 1,
-    "groupDiscountLevels": -1
-  },
+  "price": 0,
   "requirements": [
     {
       "type": "changed:is_not_entity",
