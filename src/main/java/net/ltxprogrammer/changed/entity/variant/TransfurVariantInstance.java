@@ -138,6 +138,9 @@ public abstract class TransfurVariantInstance<T extends ChangedEntity> {
 
     public void setNodeEffects(List<NodeEffect> nodeEffects) {
         this.variantFeatures.clear();
+        // Never clear default variant features
+        addDefaultVariantFeatures();
+
         this.activeNodeEffects.clear();
         nodeEffects.forEach(nodeEffect -> this.activeNodeEffects.put(nodeEffect.getCodec(), nodeEffect));
     }
@@ -313,14 +316,29 @@ public abstract class TransfurVariantInstance<T extends ChangedEntity> {
         this.visionType = parent.visionType;
         this.itemUseMode = parent.itemUseMode;
 
+        addDefaultVariantAbilities();
+        addDefaultVariantFeatures();
+    }
+
+    protected void addDefaultVariantAbilities() {
         // Support for the old Default Abilities, is Recommended to make a "default abilities" tree instead of rely on this feature.
         // It will not be removed but at same time it will not get any updates or something similar.
-        List<Supplier<? extends AbstractAbility<?>>> defaultAbilities = this.parent.getDefaultAbilities();
+        List<AbstractAbility<?>> defaultAbilities = this.getDefaultAbilities();
         if (!defaultAbilities.isEmpty()) {
-            defaultAbilities.forEach(abilitySupplier -> {
-                AbstractAbility<?> ability = abilitySupplier.get();
+            defaultAbilities.forEach(ability -> {
                 this.abilityInstances.put(ability, ability.makeInstance(IAbstractChangedEntity.forPlayer(host)));
             });
+        }
+    }
+
+    protected void addDefaultVariantFeatures() {
+        // Support for the Default Variant Features, is Recommended to use the tree system or external triggers instead of rely on this feature.
+        // It will not be removed but at same time it will not get any updates or something similar.
+        Map<Supplier<VariantFeature>, Double> defaultVariantFeatures = this.parent.getDefaultVariantFeatures();
+        for (Map.Entry<Supplier<VariantFeature>, Double> supplierDoubleEntry : defaultVariantFeatures.entrySet()) {
+            Supplier<VariantFeature> variantFeatureSupplier = supplierDoubleEntry.getKey();
+            Double variantFeatureValue = supplierDoubleEntry.getValue();
+            this.variantFeatures.putIfAbsent(variantFeatureSupplier.get(), variantFeatureValue);
         }
     }
 
@@ -377,6 +395,12 @@ public abstract class TransfurVariantInstance<T extends ChangedEntity> {
         } catch (Exception unused) {
             return null;
         }
+    }
+
+    public List<AbstractAbility<?>> getDefaultAbilities() {
+        // Util like method to make life a bit easier, IDK if we should add a deprecated annotation here.
+        return this.parent.getDefaultAbilities().stream()
+                .<AbstractAbility<?>>map(Supplier::get).toList();
     }
 
     public <A extends AbstractAbilityInstance> boolean ifHasAbility(AbstractAbility<A> ability, Consumer<A> consumer) {
@@ -1013,10 +1037,9 @@ public abstract class TransfurVariantInstance<T extends ChangedEntity> {
     protected void updateAbilitiesMap() {
         Map<AbstractAbility<?>, Integer> abilitiesToAdd = new Object2IntArrayMap<>();
 
-        List<Supplier<? extends AbstractAbility<?>>> defaultAbilities = this.parent.getDefaultAbilities();
+        List<AbstractAbility<?>> defaultAbilities = this.getDefaultAbilities();
         if (!defaultAbilities.isEmpty()) {
-            defaultAbilities.forEach(abilitySupplier -> {
-                AbstractAbility<?> ability = abilitySupplier.get();
+            defaultAbilities.forEach(ability -> {
                 int defaultAbilityLevel = 0; // Addon will love me because of this variable.
 
                 abilitiesToAdd.putIfAbsent(ability, defaultAbilityLevel); // Default abilities have 1 as value
