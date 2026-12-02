@@ -11,6 +11,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraftforge.common.IExtensibleEnum;
 import org.apache.commons.lang3.NotImplementedException;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,7 +44,7 @@ public class AnimationChannel {
         this.keyframes.sort((k1, k2) -> Float.compare(k1.getTime(), k2.getTime()));
     }
 
-    private Pair<Pair<Keyframe, Keyframe>, Pair<Keyframe, Keyframe>> getKeyframePair(float time) {
+    private Quadruplet<Keyframe, Keyframe, Keyframe, Keyframe> getKeyframePair(float time) {
         Keyframe k1 = null, k2 = null, k3 = null, k4 = null;
         float dt1 = -9999.0f, dt2 = 9999.0f;
         for (var k : keyframes) {
@@ -64,25 +65,57 @@ public class AnimationChannel {
             }
         }
 
-        return Pair.of(Pair.of(k1, k2), Pair.of(k3, k4));
+        return Quadruplet.of(k1, k2, k3, k4);
     }
 
     public boolean isDone(float time) {
         return keyframes.stream().map(Keyframe::getTime).allMatch(keyTime -> keyTime < time);
     }
 
+    protected static float wrapRadians(float radians) {
+        float d0 = radians % Mth.TWO_PI;
+        if (d0 >= Mth.PI) {
+            d0 -= Mth.TWO_PI;
+        }
+
+        if (d0 < -Mth.PI) {
+            d0 += Mth.TWO_PI;
+        }
+
+        return d0;
+    }
+
+    protected static Vector3f findNearestWrappedAngle(Vector3f vec) {
+        if (wrapRadians(vec.x()) == 0.0f && wrapRadians(vec.y()) == 0.0f && wrapRadians(vec.z()) == 0.0f) {
+            return new Vector3f(vec);
+        }
+
+        return new Vector3f(
+                vec.x() - wrapRadians(vec.x()),
+                vec.y() - wrapRadians(vec.y()),
+                vec.z() - wrapRadians(vec.z())
+        );
+    }
+
+    protected Vector3f findDefaultValue(Vector3f basis) {
+        return switch (target) {
+            case ROTATION -> findNearestWrappedAngle(basis);
+            default -> basis;
+        };
+    }
+
     public Vector3f getValue(AnimationDefinition definition, float time) {
         var p = getKeyframePair(time);
-        final var p1 = p.left().left();
-        final var p2 = p.left().right();
+        final var p1 = p.first;
+        final var p2 = p.second;
         // The point we are interpolating for is between p2 and p3
-        final var p3 = p.right().left();
-        final var p4 = p.right().right();
+        final var p3 = p.third;
+        final var p4 = p.fourth;
 
         final var v1 = (p1 != null ? new Vector3f(p1.getValue()) : new Vector3f(0.0f));
         final var v2 = (p2 != null ? new Vector3f(p2.getValue()) : new Vector3f(0.0f));
-        final var v3 = (p3 != null ? new Vector3f(p3.getValue()) : new Vector3f(0.0f));
-        final var v4 = (p4 != null ? new Vector3f(p4.getValue()) : new Vector3f(0.0f));
+        final var v3 = (p3 != null ? new Vector3f(p3.getValue()) : findDefaultValue(v2));
+        final var v4 = (p4 != null ? new Vector3f(p4.getValue()) : findDefaultValue(v3));
 
         final AtomicReference<Vector3f> atomic = new AtomicReference<>(new Vector3f(0.0f));
         final Float4Consumer float4Consumer = (b1, b2, b3, b4) -> {
@@ -209,5 +242,11 @@ public class AnimationChannel {
 
     public interface Float4Consumer {
         void accept(float f1, float f2, float f3, float f4);
+    }
+
+    public record Quadruplet<T0, T1, T2, T3>(T0 first, T1 second, T2 third, T3 fourth) {
+        public static <T0, T1, T2, T3> Quadruplet<T0, T1, T2, T3> of(T0 first, T1 second, T2 third, T3 fourth) {
+            return new Quadruplet<>(first, second, third, fourth);
+        }
     }
 }

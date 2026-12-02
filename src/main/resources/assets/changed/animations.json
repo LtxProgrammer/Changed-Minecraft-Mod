@@ -27,5 +27,14 @@
         }
       }
     ]
+  },
+  "changed:mer/tail_whip": {
+    "category": "action",
+    "animations": [
+      {
+        "name": "changed:mer/tail_whip",
+        "criteria": {}
+      }
+    ]
   }
 }

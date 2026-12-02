@@ -6,7 +6,7 @@
       "target": "position",
       "keyframes": [
         { "time": 0.0, "position": [ 0.0, 0.0, 0.0 ], "interpolation": "catmullrom" },
-        { "time": 3.0, "position": [ 0.0, 0.125, 0.0 ], "interpolation": "catmullrom" },
+        { "time": 3.0, "position": [ 0.0, 2.0, 0.0 ], "interpolation": "catmullrom" },
         { "time": 6.0, "position": [ 0.0, 0.0, 0.0 ], "interpolation": "catmullrom" }
       ]
     }

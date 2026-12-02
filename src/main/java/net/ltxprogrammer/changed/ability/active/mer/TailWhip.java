@@ -3,6 +3,8 @@ package net.ltxprogrammer.changed.ability.active.mer;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
 import net.ltxprogrammer.changed.ability.active.SimpleAbility;
 import net.ltxprogrammer.changed.entity.TransfurCause;
+import net.ltxprogrammer.changed.entity.animation.NoParameters;
+import net.ltxprogrammer.changed.init.ChangedAnimationEvents;
 import net.ltxprogrammer.changed.init.ChangedDamageSources;
 import net.ltxprogrammer.changed.init.ChangedSounds;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
@@ -54,11 +56,20 @@ public class TailWhip extends SimpleAbility {
                 (1.0F + (random.nextFloat() - random.nextFloat()) * 0.4F) * (strong ? 1.0f : 1.35f));
     }
 
+    protected void playTailWhipAnimation(IAbstractChangedEntity entity, boolean strong) {
+        ChangedAnimationEvents.broadcastEntityAnimation(
+                entity.getEntity(),
+                ChangedAnimationEvents.MER_TAIL_WHIP.get(),
+                NoParameters.INSTANCE
+        );
+    }
+
     @Override
     public void startUsing(IAbstractChangedEntity entity) {
         super.startUsing(entity);
 
         this.playTailWhipSound(entity, false);
+        this.playTailWhipAnimation(entity, false);
 
         if (entity.getLevel().isClientSide())
             return;

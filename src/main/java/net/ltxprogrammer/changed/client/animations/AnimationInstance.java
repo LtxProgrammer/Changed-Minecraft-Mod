@@ -81,7 +81,7 @@ public class AnimationInstance {
     private void animateModelPosition(AnimationChannel positionChannel, PoseStack poseStack, float time, float transition) {
         var position = positionChannel.getValue(animation, time);
 
-        poseStack.translate(position.x, position.y, position.z);
+        poseStack.translate(position.x * 0.0625f, position.y * 0.0625f, position.z * 0.0625f);
     }
 
     private void animateModelRotation(AnimationChannel rotationChannel, PoseStack poseStack, float time, float transition) {
@@ -250,7 +250,7 @@ public class AnimationInstance {
 
     public void tickTime() {
         this.timeO = this.time;
-        this.time += (1.0f / 20.0f) * parameters.getPlaybackSpeed(hostEntity, this.time);
+        this.time += (1.0f / 20.0f) * parameters.getPlaybackSpeed(hostEntity, this.time) * getDefinition().getPlaybackSpeed();
         playSounds(this.timeO, this.time);
     }
 

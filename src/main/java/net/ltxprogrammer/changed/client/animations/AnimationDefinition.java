@@ -16,6 +16,7 @@ import java.util.Map;
 
 public class AnimationDefinition {
     public final float length;
+    public final float playbackSpeed;
     public final float transitionDuration;
     public final ImmutableList<AnimationChannel> rootChannels;
     public final ImmutableMap<ModelPartIdentifier, List<AnimationChannel>> channels;
@@ -25,6 +26,7 @@ public class AnimationDefinition {
 
     public static final Codec<AnimationDefinition> CODEC = RecordCodecBuilder.create(builder -> builder.group(
             Codec.FLOAT.fieldOf("length").forGetter(definition -> definition.length),
+            Codec.FLOAT.fieldOf("playbackSpeed").orElse(1.0f).forGetter(definition -> definition.playbackSpeed),
             Codec.FLOAT.fieldOf("transitionDuration").forGetter(definition -> definition.transitionDuration),
             OptionalKeyFieldCodec.keyOptionalFieldOf("rootChannels", Codec.list(AnimationChannel.CODEC), List.of())
                     .forGetter(definition -> definition.rootChannels),
@@ -37,13 +39,14 @@ public class AnimationDefinition {
             Codec.list(TimedSoundEffect.CODEC).fieldOf("soundEffects").orElse(List.of()).forGetter(definition -> definition.soundEffects)
     ).apply(builder, AnimationDefinition::new));
 
-    public AnimationDefinition(float length, float transitionDuration,
+    public AnimationDefinition(float length, float playbackSpeed, float transitionDuration,
                                List<AnimationChannel> rootChannels,
                                Map<ModelPartIdentifier, List<AnimationChannel>> channels,
                                List<ResourceLocation> entities,
                                List<AnimationChannel> items,
                                List<TimedSoundEffect> soundEffects) {
         this.length = length;
+        this.playbackSpeed = playbackSpeed;
         this.transitionDuration = transitionDuration;
         this.rootChannels = ImmutableList.copyOf(rootChannels);
         this.channels = ImmutableMap.copyOf(channels);
@@ -56,12 +59,17 @@ public class AnimationDefinition {
         return length;
     }
 
+    public float getPlaybackSpeed() {
+        return playbackSpeed;
+    }
+
     public AnimationInstance createInstance(LivingEntity entity, AnimationParameters parameters) {
         return new AnimationInstance(this, entity, parameters);
     }
 
     public static class Builder {
         private final float length;
+        private float playbackSpeed;
         private final List<AnimationChannel> rootAnimation = new ArrayList<>();
         private final Map<ModelPartIdentifier, List<AnimationChannel>> animations = new HashMap<>();
         private final List<ResourceLocation> entities = new ArrayList<>();
@@ -76,6 +84,11 @@ public class AnimationDefinition {
 
         public static Builder withLength(float length) {
             return new Builder(length);
+        }
+
+        public Builder withPlaybackSpeed(float playbackSpeed) {
+            this.playbackSpeed = playbackSpeed;
+            return this;
         }
 
         public Builder withTransition(float duration) {
@@ -114,7 +127,7 @@ public class AnimationDefinition {
         }
 
         public AnimationDefinition build() {
-            return new AnimationDefinition(length, transitionDuration, rootAnimation, animations, entities, items, soundEffects);
+            return new AnimationDefinition(length, playbackSpeed, transitionDuration, rootAnimation, animations, entities, items, soundEffects);
         }
     }
 }

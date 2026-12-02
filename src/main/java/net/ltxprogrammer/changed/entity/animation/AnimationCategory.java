@@ -18,6 +18,10 @@ public enum AnimationCategory implements StringRepresentable, IExtensibleEnum {
      */
     IDLE("idle"),
     /**
+     * Entity is performing an action
+     */
+    ACTION("action"),
+    /**
      * Entity is used in other entity's animation
      */
     PROP("prop");
