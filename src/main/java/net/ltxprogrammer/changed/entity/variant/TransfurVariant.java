@@ -2,6 +2,8 @@ package net.ltxprogrammer.changed.entity.variant;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
+import it.unimi.dsi.fastutil.objects.Object2DoubleArrayMap;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.ltxprogrammer.changed.Changed;
 import net.ltxprogrammer.changed.ability.AbstractAbility;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
@@ -493,10 +495,11 @@ public class TransfurVariant<T extends ChangedEntity> {
         @Nullable
         BiPredicate<T, PathfinderMob> scares = null;
         TransfurMode transfurMode = TransfurMode.REPLICATION;
-        List<Supplier<? extends AbstractAbility<?>>> abilities = new ArrayList<>();
         float cameraZOffset = 0.0F;
         ResourceLocation sound = ChangedSounds.TRANSFUR_BY_LATEX.getId();
-        Map<Supplier<VariantFeature>, Double> variantFeatures;
+
+        List<Supplier<? extends AbstractAbility<?>>> abilities = new ObjectArrayList<>();
+        Map<Supplier<VariantFeature>, Double> variantFeatures = new Object2DoubleArrayMap<>();
 
         public Builder(Supplier<EntityType<T>> entityType) {
             this.entityType = entityType;
