@@ -119,23 +119,28 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
     }
 
     public static <T extends ChangedEntity> RenderColorFunction<T> fixedColor(Color3 color) {
-        return (entity, bpi) -> RenderColorData.ofColor(color);
+        final RenderColorData colorData = RenderColorData.ofColor(color);
+        return (entity, bpi) -> colorData;
     }
 
     public static <T extends ChangedEntity> RenderColorFunction<T> fixedColorGlowing(Color3 color) {
-        return (entity, bpi) -> RenderColorData.ofEmissiveColor(color);
+        final RenderColorData colorData = RenderColorData.ofEmissiveColor(color);
+        return (entity, bpi) -> colorData;
     }
 
     public static <T extends ChangedEntity> RenderColorFunction<T> fixedColor(Color3 color, float alpha) {
-        return (entity, bpi) -> RenderColorData.ofTranslucentColor(color, alpha);
+        final RenderColorData colorData = RenderColorData.ofTranslucentColor(color, alpha);
+        return (entity, bpi) -> colorData;
     }
 
     public static <T extends ChangedEntity> RenderColorFunction<T> fixedIfNotDarkLatexOverrideLeft(Color3 color) {
-        return (entity, bpi) -> RenderColorData.ofColor(bpi.isOverrideIrisOnDarkLatex() ? bpi.getLeftIrisColor() : color);
+        final RenderColorData colorData = RenderColorData.ofColor(color);
+        return (entity, bpi) -> bpi.isOverrideIrisOnDarkLatex() ? RenderColorData.ofColor(bpi.getLeftIrisColor()) : colorData;
     }
 
     public static <T extends ChangedEntity> RenderColorFunction<T> fixedIfNotDarkLatexOverrideRight(Color3 color) {
-        return (entity, bpi) -> RenderColorData.ofColor(bpi.isOverrideIrisOnDarkLatex() ? bpi.getRightIrisColor() : color);
+        final RenderColorData colorData = RenderColorData.ofColor(color);
+        return (entity, bpi) -> bpi.isOverrideIrisOnDarkLatex() ? RenderColorData.ofColor(bpi.getRightIrisColor()) : colorData;
     }
 
     public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet) {
