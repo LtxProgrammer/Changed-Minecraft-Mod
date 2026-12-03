@@ -3,6 +3,8 @@ package net.ltxprogrammer.changed.client.renderer.layers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.RenderColorData;
+import net.ltxprogrammer.changed.client.RenderColorFunction;
 import net.ltxprogrammer.changed.client.renderer.model.AdvancedHumanoidModel;
 import net.ltxprogrammer.changed.entity.BasicPlayerInfo;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
@@ -16,19 +18,15 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
 import java.util.*;
-import java.util.function.BiFunction;
 
 public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends ChangedEntity> extends RenderLayer<T, M> {
     public enum HeadShape implements StringRepresentable {
@@ -67,60 +65,15 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
         }
     }
 
-    public static class ColorData {
-        public final Color3 color;
-        public final float alpha;
-        public final boolean emissive;
-
-        private ColorData(Color3 color, float alpha, boolean emissive) {
-            this.color = color;
-            this.alpha = alpha;
-            this.emissive = emissive;
-        }
-
-        public static ColorData ofColor(Color3 color) {
-            return new ColorData(color, 1.0f, false);
-        }
-
-        public static ColorData ofTranslucentColor(Color3 color, float alpha) {
-            return new ColorData(color, alpha, false);
-        }
-
-        public static ColorData ofEmissiveColor(Color3 color) {
-            return new ColorData(color, 1.0f, true);
-        }
-
-        public RenderType getRenderType(ResourceLocation texture) {
-            return alpha < 1.0f ? RenderType.entityTranslucent(texture) : (emissive ? RenderType.eyes(texture) : RenderType.entityCutout(texture));
-        }
-    }
-
-    public interface ColorFunction<T extends ChangedEntity> extends BiFunction<T, BasicPlayerInfo, ColorData> {
-        @Nullable
-        ColorData getColor(T entity, BasicPlayerInfo bpi);
-
-        @Override
-        default ColorData apply(T entity, BasicPlayerInfo bpi) {
-            return getColor(entity, bpi);
-        }
-
-        default Optional<ColorData> getColorSafe(T entity, BasicPlayerInfo bpi) {
-            var safe = Optional.ofNullable(this.getColor(entity, bpi));
-            if (safe.isPresent() && safe.get().alpha <= 0.0f)
-                return Optional.empty();
-            return safe;
-        }
-    }
-
     public static final ModelLayerLocation HEAD = new ModelLayerLocation(Changed.modResource("head"), "main");
     private final Map<HeadShape, ModelPart> shapedHeads;
-    private final ColorFunction<T> scleraColorFn;
-    private final ColorFunction<T> irisColorLeftFn;
-    private final ColorFunction<T> irisColorRightFn;
-    private final ColorFunction<T> eyeBrowsColorFn;
-    private final ColorFunction<T> eyeLashesColorFn;
+    private final RenderColorFunction<T> scleraColorFn;
+    private final RenderColorFunction<T> irisColorLeftFn;
+    private final RenderColorFunction<T> irisColorRightFn;
+    private final RenderColorFunction<T> eyeBrowsColorFn;
+    private final RenderColorFunction<T> eyeLashesColorFn;
 
-    private static final ColorData BLINK_COLOR = ColorData.ofColor(Color3.fromInt(0x6d6d6d));
+    private static final RenderColorData BLINK_COLOR = RenderColorData.ofColor(Color3.fromInt(0x6d6d6d));
 
     private HeadShape headShape = HeadShape.NORMAL;
 
@@ -129,60 +82,60 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
         return this;
     }
 
-    public static <T extends ChangedEntity> ColorData noRender(T entity, BasicPlayerInfo bpi) {
+    public static <T extends ChangedEntity> RenderColorData noRender(T entity, BasicPlayerInfo bpi) {
         return null;
     }
 
-    public static <T extends ChangedEntity> ColorData irisColorLeft(T entity, BasicPlayerInfo bpi) {
-        return ColorData.ofColor(bpi.getLeftIrisColor());
+    public static <T extends ChangedEntity> RenderColorData irisColorLeft(T entity, BasicPlayerInfo bpi) {
+        return RenderColorData.ofColor(bpi.getLeftIrisColor());
     }
 
-    public static <T extends ChangedEntity> ColorData irisColorRight(T entity, BasicPlayerInfo bpi) {
-        return ColorData.ofColor(bpi.getRightIrisColor());
+    public static <T extends ChangedEntity> RenderColorData irisColorRight(T entity, BasicPlayerInfo bpi) {
+        return RenderColorData.ofColor(bpi.getRightIrisColor());
     }
 
-    public static <T extends ChangedEntity> ColorData glowingIrisColorLeft(T entity, BasicPlayerInfo bpi) {
-        return ColorData.ofEmissiveColor(bpi.getLeftIrisColor());
+    public static <T extends ChangedEntity> RenderColorData glowingIrisColorLeft(T entity, BasicPlayerInfo bpi) {
+        return RenderColorData.ofEmissiveColor(bpi.getLeftIrisColor());
     }
 
-    public static <T extends ChangedEntity> ColorData glowingIrisColorRight(T entity, BasicPlayerInfo bpi) {
-        return ColorData.ofEmissiveColor(bpi.getRightIrisColor());
+    public static <T extends ChangedEntity> RenderColorData glowingIrisColorRight(T entity, BasicPlayerInfo bpi) {
+        return RenderColorData.ofEmissiveColor(bpi.getRightIrisColor());
     }
 
-    public static <T extends ChangedEntity> ColorFunction<T> translucentIrisColorLeft(float alpha) {
-        return (entity, bpi) -> ColorData.ofTranslucentColor(bpi.getLeftIrisColor(), alpha);
+    public static <T extends ChangedEntity> RenderColorFunction<T> translucentIrisColorLeft(float alpha) {
+        return (entity, bpi) -> RenderColorData.ofTranslucentColor(bpi.getLeftIrisColor(), alpha);
     }
 
-    public static <T extends ChangedEntity> ColorFunction<T> translucentIrisColorRight(float alpha) {
-        return (entity, bpi) -> ColorData.ofTranslucentColor(bpi.getRightIrisColor(), alpha);
+    public static <T extends ChangedEntity> RenderColorFunction<T> translucentIrisColorRight(float alpha) {
+        return (entity, bpi) -> RenderColorData.ofTranslucentColor(bpi.getRightIrisColor(), alpha);
     }
 
-    public static <T extends ChangedEntity> ColorData scleraColor(T entity, BasicPlayerInfo bpi) {
-        return ColorData.ofColor(bpi.getScleraColor());
+    public static <T extends ChangedEntity> RenderColorData scleraColor(T entity, BasicPlayerInfo bpi) {
+        return RenderColorData.ofColor(bpi.getScleraColor());
     }
 
-    public static <T extends ChangedEntity> ColorData hairColor(T entity, BasicPlayerInfo bpi) {
-        return ColorData.ofColor(bpi.getHairColor());
+    public static <T extends ChangedEntity> RenderColorData hairColor(T entity, BasicPlayerInfo bpi) {
+        return RenderColorData.ofColor(bpi.getHairColor());
     }
 
-    public static <T extends ChangedEntity> ColorFunction<T> fixedColor(Color3 color) {
-        return (entity, bpi) -> ColorData.ofColor(color);
+    public static <T extends ChangedEntity> RenderColorFunction<T> fixedColor(Color3 color) {
+        return (entity, bpi) -> RenderColorData.ofColor(color);
     }
 
-    public static <T extends ChangedEntity> ColorFunction<T> fixedColorGlowing(Color3 color) {
-        return (entity, bpi) -> ColorData.ofEmissiveColor(color);
+    public static <T extends ChangedEntity> RenderColorFunction<T> fixedColorGlowing(Color3 color) {
+        return (entity, bpi) -> RenderColorData.ofEmissiveColor(color);
     }
 
-    public static <T extends ChangedEntity> ColorFunction<T> fixedColor(Color3 color, float alpha) {
-        return (entity, bpi) -> ColorData.ofTranslucentColor(color, alpha);
+    public static <T extends ChangedEntity> RenderColorFunction<T> fixedColor(Color3 color, float alpha) {
+        return (entity, bpi) -> RenderColorData.ofTranslucentColor(color, alpha);
     }
 
-    public static <T extends ChangedEntity> ColorFunction<T> fixedIfNotDarkLatexOverrideLeft(Color3 color) {
-        return (entity, bpi) -> ColorData.ofColor(bpi.isOverrideIrisOnDarkLatex() ? bpi.getLeftIrisColor() : color);
+    public static <T extends ChangedEntity> RenderColorFunction<T> fixedIfNotDarkLatexOverrideLeft(Color3 color) {
+        return (entity, bpi) -> RenderColorData.ofColor(bpi.isOverrideIrisOnDarkLatex() ? bpi.getLeftIrisColor() : color);
     }
 
-    public static <T extends ChangedEntity> ColorFunction<T> fixedIfNotDarkLatexOverrideRight(Color3 color) {
-        return (entity, bpi) -> ColorData.ofColor(bpi.isOverrideIrisOnDarkLatex() ? bpi.getRightIrisColor() : color);
+    public static <T extends ChangedEntity> RenderColorFunction<T> fixedIfNotDarkLatexOverrideRight(Color3 color) {
+        return (entity, bpi) -> RenderColorData.ofColor(bpi.isOverrideIrisOnDarkLatex() ? bpi.getRightIrisColor() : color);
     }
 
     public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet) {
@@ -190,22 +143,22 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
     }
 
     @Deprecated
-    public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet, ColorFunction<T> scleraColorFn, ColorFunction<T> irisColorDualFn) {
+    public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet, RenderColorFunction<T> scleraColorFn, RenderColorFunction<T> irisColorDualFn) {
         this(parent, modelSet, scleraColorFn, irisColorDualFn, irisColorDualFn);
     }
 
     @Deprecated
-    public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet, ColorFunction<T> scleraColorFn, ColorFunction<T> irisColorLeftFn, ColorFunction<T> irisColorRightFn) {
+    public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet, RenderColorFunction<T> scleraColorFn, RenderColorFunction<T> irisColorLeftFn, RenderColorFunction<T> irisColorRightFn) {
         this(parent, modelSet, scleraColorFn, irisColorLeftFn, irisColorRightFn, CustomEyesLayer::noRender);
     }
 
     @Deprecated
-    public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet, ColorFunction<T> scleraColorFn, ColorFunction<T> irisColorLeftFn, ColorFunction<T> irisColorRightFn, ColorFunction<T> eyeBrowsColorFn) {
+    public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet, RenderColorFunction<T> scleraColorFn, RenderColorFunction<T> irisColorLeftFn, RenderColorFunction<T> irisColorRightFn, RenderColorFunction<T> eyeBrowsColorFn) {
         this(parent, modelSet, scleraColorFn, irisColorLeftFn, irisColorRightFn, eyeBrowsColorFn, CustomEyesLayer::noRender);
     }
 
     public CustomEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet,
-                           ColorFunction<T> scleraColorFn, ColorFunction<T> irisColorLeftFn, ColorFunction<T> irisColorRightFn, ColorFunction<T> eyeBrowsColorFn, ColorFunction<T> eyeLashesColorFn) {
+                           RenderColorFunction<T> scleraColorFn, RenderColorFunction<T> irisColorLeftFn, RenderColorFunction<T> irisColorRightFn, RenderColorFunction<T> eyeBrowsColorFn, RenderColorFunction<T> eyeLashesColorFn) {
         super(parent);
         var root = modelSet.bakeLayer(HEAD);
         this.shapedHeads = new EnumMap<>(HeadShape.class);
@@ -266,30 +219,30 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
         pose.scale(zFightOffset + 1.0f, zFightOffset + 1.0f, zFightOffset + 1.0f);
 
         if (Changed.config.client.useBlinkingEyes.get() && entity.isBlinking()) {
-            renderHead(pose, bufferSource.getBuffer(BLINK_COLOR.getRenderType(EyeStyle.V2.getSclera())), packedLight, overlay, BLINK_COLOR.color, BLINK_COLOR.alpha);
-            renderHead(pose, bufferSource.getBuffer(BLINK_COLOR.getRenderType(EyeStyle.V2.getLeftIris())), packedLight, overlay, BLINK_COLOR.color, BLINK_COLOR.alpha);
-            renderHead(pose, bufferSource.getBuffer(BLINK_COLOR.getRenderType(EyeStyle.V2.getRightIris())), packedLight, overlay, BLINK_COLOR.color, BLINK_COLOR.alpha);
+            renderHead(pose, bufferSource.getBuffer(BLINK_COLOR.getRenderType(EyeStyle.V2.getSclera())), packedLight, overlay, BLINK_COLOR.getColor(), BLINK_COLOR.getAlpha());
+            renderHead(pose, bufferSource.getBuffer(BLINK_COLOR.getRenderType(EyeStyle.V2.getLeftIris())), packedLight, overlay, BLINK_COLOR.getColor(), BLINK_COLOR.getAlpha());
+            renderHead(pose, bufferSource.getBuffer(BLINK_COLOR.getRenderType(EyeStyle.V2.getRightIris())), packedLight, overlay, BLINK_COLOR.getColor(), BLINK_COLOR.getAlpha());
 
             eyeBrowsColorFn.getColorSafe(entity, info).ifPresent(data -> {
-                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getEyeBrows())), packedLight, overlay, data.color, data.alpha);
+                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getEyeBrows())), packedLight, overlay, data.getColor(), data.getAlpha());
             });
         }
 
         else {
             scleraColorFn.getColorSafe(entity, info).ifPresent(data -> {
-                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getSclera())), packedLight, overlay, data.color, data.alpha);
+                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getSclera())), packedLight, overlay, data.getColor(), data.getAlpha());
             });
             irisColorLeftFn.getColorSafe(entity, info).ifPresent(data -> {
-                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getLeftIris())), packedLight, overlay, data.color, data.alpha);
+                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getLeftIris())), packedLight, overlay, data.getColor(), data.getAlpha());
             });
             irisColorRightFn.getColorSafe(entity, info).ifPresent(data -> {
-                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getRightIris())), packedLight, overlay, data.color, data.alpha);
+                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getRightIris())), packedLight, overlay, data.getColor(), data.getAlpha());
             });
             eyeBrowsColorFn.getColorSafe(entity, info).ifPresent(data -> {
-                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getEyeBrows())), packedLight, overlay, data.color, data.alpha);
+                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getEyeBrows())), packedLight, overlay, data.getColor(), data.getAlpha());
             });
             eyeLashesColorFn.getColorSafe(entity, info).ifPresent(data -> {
-                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getEyeLashes())), packedLight, overlay, data.color, data.alpha);
+                renderHead(pose, bufferSource.getBuffer(data.getRenderType(style.getEyeLashes())), packedLight, overlay, data.getColor(), data.getAlpha());
             });
         }
 
@@ -300,11 +253,11 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
         private final RenderLayerParent<T, M> parent;
         private final EntityModelSet modelSet;
 
-        private ColorFunction<T> scleraColorFn;
-        private ColorFunction<T> irisColorLeftFn;
-        private ColorFunction<T> irisColorRightFn;
-        private ColorFunction<T> eyeBrowsColorFn;
-        private ColorFunction<T> eyeLashesColorFn;
+        private RenderColorFunction<T> scleraColorFn;
+        private RenderColorFunction<T> irisColorLeftFn;
+        private RenderColorFunction<T> irisColorRightFn;
+        private RenderColorFunction<T> eyeBrowsColorFn;
+        private RenderColorFunction<T> eyeLashesColorFn;
 
         public Builder(RenderLayerParent<T, M> parent, EntityModelSet modelSet) {
             this.parent = parent;
@@ -322,7 +275,7 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
             return this;
         }
 
-        public Builder<M, T> withSclera(ColorFunction<T> colorFn) {
+        public Builder<M, T> withSclera(RenderColorFunction<T> colorFn) {
             this.scleraColorFn = colorFn;
             return this;
         }
@@ -333,7 +286,7 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
             return this;
         }
 
-        public Builder<M, T> withIris(ColorFunction<T> dualColorFn) {
+        public Builder<M, T> withIris(RenderColorFunction<T> dualColorFn) {
             this.irisColorLeftFn = dualColorFn;
             this.irisColorRightFn = dualColorFn;
             return this;
@@ -345,7 +298,7 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
             return this;
         }
 
-        public Builder<M, T> withIris(ColorFunction<T> leftColorFn, ColorFunction<T> rightColorFn) {
+        public Builder<M, T> withIris(RenderColorFunction<T> leftColorFn, RenderColorFunction<T> rightColorFn) {
             this.irisColorLeftFn = leftColorFn;
             this.irisColorRightFn = rightColorFn;
             return this;
@@ -356,7 +309,7 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
             return this;
         }
 
-        public Builder<M, T> withLeftIris(ColorFunction<T> colorFn) {
+        public Builder<M, T> withLeftIris(RenderColorFunction<T> colorFn) {
             this.irisColorLeftFn = colorFn;
             return this;
         }
@@ -366,7 +319,7 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
             return this;
         }
 
-        public Builder<M, T> withRightIris(ColorFunction<T> colorFn) {
+        public Builder<M, T> withRightIris(RenderColorFunction<T> colorFn) {
             this.irisColorRightFn = colorFn;
             return this;
         }
@@ -376,7 +329,7 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
             return this;
         }
 
-        public Builder<M, T> withEyebrows(ColorFunction<T> colorFn) {
+        public Builder<M, T> withEyebrows(RenderColorFunction<T> colorFn) {
             this.eyeBrowsColorFn = colorFn;
             return this;
         }
@@ -386,7 +339,7 @@ public class CustomEyesLayer<M extends AdvancedHumanoidModel<T>, T extends Chang
             return this;
         }
 
-        public Builder<M, T> withEyelashes(ColorFunction<T> colorFn) {
+        public Builder<M, T> withEyelashes(RenderColorFunction<T> colorFn) {
             this.eyeLashesColorFn = colorFn;
             return this;
         }

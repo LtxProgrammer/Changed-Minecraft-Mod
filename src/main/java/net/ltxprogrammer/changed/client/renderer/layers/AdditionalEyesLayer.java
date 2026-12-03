@@ -3,6 +3,7 @@ package net.ltxprogrammer.changed.client.renderer.layers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.RenderColorFunction;
 import net.ltxprogrammer.changed.client.renderer.model.AdvancedHumanoidModel;
 import net.ltxprogrammer.changed.entity.BasicPlayerInfo;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
@@ -29,9 +30,9 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
     public static final ModelLayerLocation HEAD = CustomEyesLayer.HEAD;
     private final Map<CustomEyesLayer.HeadShape, ModelPart> shapedHeads;
     private final ResourceLocation additionalEyesId;
-    private final CustomEyesLayer.ColorFunction<T> scleraColorFn;
-    private final CustomEyesLayer.ColorFunction<T> irisColorLeftFn;
-    private final CustomEyesLayer.ColorFunction<T> irisColorRightFn;
+    private final RenderColorFunction<T> scleraColorFn;
+    private final RenderColorFunction<T> irisColorLeftFn;
+    private final RenderColorFunction<T> irisColorRightFn;
     private final Map<EyeStyle, ResourceLocation> scleraTextures = new HashMap<>();
     private final Map<EyeStyle, ResourceLocation> leftIrisTextures = new HashMap<>();
     private final Map<EyeStyle, ResourceLocation> rightIrisTextures = new HashMap<>();
@@ -58,7 +59,7 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
         this(parent, modelSet, additionalEyesId, CustomEyesLayer::scleraColor, CustomEyesLayer::irisColorLeft, CustomEyesLayer::irisColorRight);
     }
 
-    public AdditionalEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet, ResourceLocation additionalEyesId, CustomEyesLayer.ColorFunction<T> scleraColorFn, CustomEyesLayer.ColorFunction<T> irisColorLeftFn, CustomEyesLayer.ColorFunction<T> irisColorRightFn) {
+    public AdditionalEyesLayer(RenderLayerParent<T, M> parent, EntityModelSet modelSet, ResourceLocation additionalEyesId, RenderColorFunction<T> scleraColorFn, RenderColorFunction<T> irisColorLeftFn, RenderColorFunction<T> irisColorRightFn) {
         super(parent);
         var root = modelSet.bakeLayer(HEAD);
         this.shapedHeads = new EnumMap<>(CustomEyesLayer.HeadShape.class);
@@ -105,13 +106,13 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
 
         pose.scale(zFightOffset + 1.0f, zFightOffset + 1.0f, zFightOffset + 1.0f);
         scleraColorFn.getColorSafe(entity, info).ifPresent(data -> {
-            renderHead(pose, bufferSource.getBuffer(data.getRenderType(scleraTextures.computeIfAbsent(info.getEyeStyle(), this::getScleraTexture))), packedLight, overlay, data.color, data.alpha);
+            renderHead(pose, bufferSource.getBuffer(data.getRenderType(scleraTextures.computeIfAbsent(info.getEyeStyle(), this::getScleraTexture))), packedLight, overlay, data.getColor(), data.getAlpha());
         });
         irisColorLeftFn.getColorSafe(entity, info).ifPresent(data -> {
-            renderHead(pose, bufferSource.getBuffer(data.getRenderType(leftIrisTextures.computeIfAbsent(info.getEyeStyle(), this::getLeftIrisTexture))), packedLight, overlay, data.color, data.alpha);
+            renderHead(pose, bufferSource.getBuffer(data.getRenderType(leftIrisTextures.computeIfAbsent(info.getEyeStyle(), this::getLeftIrisTexture))), packedLight, overlay, data.getColor(), data.getAlpha());
         });
         irisColorRightFn.getColorSafe(entity, info).ifPresent(data -> {
-            renderHead(pose, bufferSource.getBuffer(data.getRenderType(rightIrisTextures.computeIfAbsent(info.getEyeStyle(), this::getRightIrisTexture))), packedLight, overlay, data.color, data.alpha);
+            renderHead(pose, bufferSource.getBuffer(data.getRenderType(rightIrisTextures.computeIfAbsent(info.getEyeStyle(), this::getRightIrisTexture))), packedLight, overlay, data.getColor(), data.getAlpha());
         });
 
         pose.popPose();
@@ -121,9 +122,9 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
         private final RenderLayerParent<T, M> parent;
         private final EntityModelSet modelSet;
 
-        private CustomEyesLayer.ColorFunction<T> scleraColorFn;
-        private CustomEyesLayer.ColorFunction<T> irisColorLeftFn;
-        private CustomEyesLayer.ColorFunction<T> irisColorRightFn;
+        private RenderColorFunction<T> scleraColorFn;
+        private RenderColorFunction<T> irisColorLeftFn;
+        private RenderColorFunction<T> irisColorRightFn;
 
         public Builder(RenderLayerParent<T, M> parent, EntityModelSet modelSet) {
             this.parent = parent;
@@ -139,7 +140,7 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
             return this;
         }
 
-        public Builder<M, T> withSclera(CustomEyesLayer.ColorFunction<T> colorFn) {
+        public Builder<M, T> withSclera(RenderColorFunction<T> colorFn) {
             this.scleraColorFn = colorFn;
             return this;
         }
@@ -150,7 +151,7 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
             return this;
         }
 
-        public Builder<M, T> withIris(CustomEyesLayer.ColorFunction<T> dualColorFn) {
+        public Builder<M, T> withIris(RenderColorFunction<T> dualColorFn) {
             this.irisColorLeftFn = dualColorFn;
             this.irisColorRightFn = dualColorFn;
             return this;
@@ -162,7 +163,7 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
             return this;
         }
 
-        public Builder<M, T> withIris(CustomEyesLayer.ColorFunction<T> leftColorFn, CustomEyesLayer.ColorFunction<T> rightColorFn) {
+        public Builder<M, T> withIris(RenderColorFunction<T> leftColorFn, RenderColorFunction<T> rightColorFn) {
             this.irisColorLeftFn = leftColorFn;
             this.irisColorRightFn = rightColorFn;
             return this;
@@ -173,7 +174,7 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
             return this;
         }
 
-        public Builder<M, T> withLeftIris(CustomEyesLayer.ColorFunction<T> colorFn) {
+        public Builder<M, T> withLeftIris(RenderColorFunction<T> colorFn) {
             this.irisColorLeftFn = colorFn;
             return this;
         }
@@ -183,7 +184,7 @@ public class AdditionalEyesLayer<M extends AdvancedHumanoidModel<T>, T extends C
             return this;
         }
 
-        public Builder<M, T> withRightIris(CustomEyesLayer.ColorFunction<T> colorFn) {
+        public Builder<M, T> withRightIris(RenderColorFunction<T> colorFn) {
             this.irisColorRightFn = colorFn;
             return this;
         }
