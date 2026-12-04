@@ -1,0 +1,24 @@
+{
+  "parent": "changed:latex/grab",
+  "titleId": "changed.ability_tree.latex.replication.r2_tf",
+  "flavorId": "changed.ability_tree.latex.replication.r2_tf.flavor",
+  "price": {
+    "levels": 1,
+    "groupDiscountLevels": -1
+  },
+
+  "missingEffects": [
+	{
+		"type": "changed:attribute_modifier",
+		"attribute": "changed:transfur_damage",
+		"method": "add",
+		"factor": -1.0
+	},
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "changed:grab_hold_strength",
+			"method": "add",
+			"factor": -0.3
+		}
+  ]
+}

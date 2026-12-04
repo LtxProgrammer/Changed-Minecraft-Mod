@@ -1,0 +1,19 @@
+{
+	"parent": "changed:latex/general_r3_hp",
+	"titleId": "changed.ability_tree.latex.general.r4.atkspd",
+	"flavorId": "changed.ability_tree.latex.general.r4.atkspd.flavor",
+	"display": {
+	},
+	"price": {
+		"levels": 3,
+		"groupDiscountLevels": -1
+	},
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.attack_speed",
+			"method": "add",
+			"factor": 0.15
+		}
+	]
+}

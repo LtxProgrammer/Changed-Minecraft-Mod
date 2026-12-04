@@ -1,0 +1,20 @@
+{
+  "parent": "changed:digitigrade_mobility/r4_sneak",
+  "titleId": "changed.ability_tree.r5.sneak",
+  "flavorId": "changed.ability_tree.digitigrade_mobility.r5.sneak.flavor",
+  "display": { 
+	  "numeral": 3 
+  },
+  "price": {
+    "levels": 1
+  },
+
+  "comment": "add detect range reduction",
+  "acquiredEffects": [
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "changed:sneak_speed",
+      "factor": 0.1
+    }
+  ]
+}

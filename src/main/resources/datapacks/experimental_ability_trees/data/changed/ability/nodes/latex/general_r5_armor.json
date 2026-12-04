@@ -1,0 +1,26 @@
+{
+	"parent": "changed:latex/general_r4_armor",
+	"titleId": "changed.ability_tree.latex.general.r5.armor",
+	"flavorId": "changed.ability_tree.latex.general.r5.armor.flavor",
+	"display": {
+		"numeral": 3
+	},
+	"price": {
+		"levels": 3,
+		"groupDiscountLevels": -1
+	},
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.armor",
+			"method": "add",
+			"factor": 4.0
+		},
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.armor_toughness",
+			"method": "add",
+			"factor": 2.0
+		}
+	]
+}

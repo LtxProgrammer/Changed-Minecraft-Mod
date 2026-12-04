@@ -1,0 +1,21 @@
+{
+	"parent": "changed:latex/replication_r2_tf",
+	"titleId": "changed.ability_tree.latex.grab.r3_grabstrength",
+	"flavorId": "changed.ability_tree.latex.grab.r3_tf.flavor",
+	"display": {
+		"numeral": 2
+	},
+	"price": {
+		"levels": 2,
+		"groupDiscountLevels": -1
+	},
+
+	"missingEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "changed:grab_hold_strength",
+			"method": "add",
+			"factor": -0.4
+		}
+	]
+}

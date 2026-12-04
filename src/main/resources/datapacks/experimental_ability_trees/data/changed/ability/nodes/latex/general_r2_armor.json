@@ -1,0 +1,20 @@
+{
+	"parent": "changed:latex/stability1",
+	"titleId": "changed.ability_tree.latex.general.r2.armor",
+	"flavorId": "changed.ability_tree.latex.general.r2.armor.flavor",
+	"display": {
+		"numeral": 1
+	},
+	"price": {
+		"levels": 2,
+		"groupDiscountLevels": -1
+	},
+	"missingEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.armor",
+			"method": "add",
+			"factor": -2.0
+		}
+	]
+}

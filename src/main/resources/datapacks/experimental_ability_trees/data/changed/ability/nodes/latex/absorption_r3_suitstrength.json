@@ -1,0 +1,28 @@
+{
+	"parent": "changed:latex/absorption",
+	"titleId": "changed.ability_tree.latex.grab.r3_suitstrength",
+	"flavorId": "changed.ability_tree.latex.grab.r3_suitstrength.flavor",
+	"display": {
+		"numeral": 2
+	},
+	"price": {
+		"levels": 2,
+		"groupDiscountLevels": -1
+	},
+
+	"acquiredEEffects": [
+		{
+			"type": "changed:enable_feature",
+			"feature": "changed:transfur/aftertaste",
+			"factor": 1.0
+		}
+	],
+	"missingEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "changed:suit_hold_strength",
+			"method": "add",
+			"factor": -0.3
+		}
+	]
+}

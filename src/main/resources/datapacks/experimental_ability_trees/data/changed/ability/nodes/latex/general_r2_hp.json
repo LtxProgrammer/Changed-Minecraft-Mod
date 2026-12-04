@@ -1,0 +1,20 @@
+{
+	"parent": "changed:latex/stability1",
+	"titleId": "changed.ability_tree.latex.general.r2.hp",
+	"flavorId": "changed.ability_tree.latex.general.r2.hp.flavor",
+	"display": {
+		"numeral": 2
+	},
+	"price": {
+		"levels": 2,
+		"groupDiscountLevels": -1
+	},
+	"missingEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.max_health",
+			"method": "add",
+			"factor": -2.0
+		}
+	]
+}

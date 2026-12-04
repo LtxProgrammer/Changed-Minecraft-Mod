@@ -1,0 +1,24 @@
+{
+	"parent": "changed:latex/general_r2_armor",
+	"titleId": "changed.ability_tree.latex.general.r3.armor",
+	"flavorId": "changed.ability_tree.latex.general.r3.armor.flavor",
+	"display": {
+		"numeral": 2
+	},
+	"price": {
+		"levels": 3,
+		"groupDiscountLevels": -1,
+		"items": [{
+			"item": "minecraft:scute",
+			"groupDiscounted": true
+		}]
+	},
+	"missingEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.armor",
+			"method": "add",
+			"factor": -2.0
+		}
+	]
+}

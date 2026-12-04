@@ -1,0 +1,21 @@
+{
+	"parent": "changed:latex/replication_r2_tf",
+	"titleId": "changed.ability_tree.latex.grab.r3_tf",
+	"flavorId": "changed.ability_tree.latex.grab.r3_tf.flavor",
+	"display": {
+		"numeral": 2
+	},
+	"price": {
+		"levels": 2,
+		"groupDiscountLevels": -1
+	},
+
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "changed:transfur_damage",
+			"method": "add",
+			"factor": 1.0
+		}
+	]
+}
