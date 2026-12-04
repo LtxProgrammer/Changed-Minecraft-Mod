@@ -25,6 +25,7 @@ public class ChangedAnimationEvents {
     public static RegistryObject<AnimationEvent<StasisAnimationParameters>> STASIS_IDLE = register("stasis_idle", StasisAnimationParameters.CODEC);
     public static RegistryObject<AnimationEvent<StunAnimationParameters>> SHOCK_STUN = register("shock_stun", StunAnimationParameters.CODEC);
     public static RegistryObject<AnimationEvent<NoParameters>> MER_TAIL_WHIP = register("mer/tail_whip", NoParameters.CODEC);
+    public static RegistryObject<AnimationEvent<NoParameters>> TAUR_BACK_KICK = register("taur/back_kick", NoParameters.CODEC);
 
     private static <T extends AnimationParameters> RegistryObject<AnimationEvent<T>> register(String name, Codec<T> parameters) {
         return REGISTRY.register(name, () -> new AnimationEvent<>(parameters));

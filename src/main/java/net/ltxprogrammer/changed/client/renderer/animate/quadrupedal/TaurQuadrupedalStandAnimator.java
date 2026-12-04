@@ -7,27 +7,9 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
-public class TaurQuadrupedalStandAnimator<T extends ChangedEntity, M extends AdvancedHumanoidModel<T>> extends AbstractQuadrupedalAnimator<T, M> {
-    public final ModelPart frontLeftLegLower, frontLeftFoot;
-    public final ModelPart frontRightLegLower, frontRightFoot;
-    public final ModelPart backLeftLegLower, backLeftFoot, backLeftPad;
-    public final ModelPart backRightLegLower, backRightFoot, backRightPad;
-
-    public TaurQuadrupedalStandAnimator(ModelPart torso, ModelPart frontLeftLeg, ModelPart frontLeftLegLower, ModelPart frontLeftFoot,
-                                        ModelPart frontRightLeg, ModelPart frontRightLegLower, ModelPart frontRightFoot,
-                                        ModelPart backLeftLeg, ModelPart backLeftLegLower, ModelPart backLeftFoot, ModelPart backLeftPad,
-                                        ModelPart backRightLeg, ModelPart backRightLegLower, ModelPart backRightFoot, ModelPart backRightPad) {
-        super(torso, frontLeftLeg, frontRightLeg, backLeftLeg, backRightLeg);
-        this.frontLeftLegLower = frontLeftLegLower;
-        this.frontLeftFoot = frontLeftFoot;
-        this.frontRightLegLower = frontRightLegLower;
-        this.frontRightFoot = frontRightFoot;
-        this.backLeftLegLower = backLeftLegLower;
-        this.backLeftFoot = backLeftFoot;
-        this.backLeftPad = backLeftPad;
-        this.backRightLegLower = backRightLegLower;
-        this.backRightFoot = backRightFoot;
-        this.backRightPad = backRightPad;
+public class TaurQuadrupedalStandAnimator<T extends ChangedEntity, M extends AdvancedHumanoidModel<T>> extends AbstractTaurQuadrupedalAnimator<T, M> {
+    public TaurQuadrupedalStandAnimator(ModelPart torso, ModelPart frontLeftLeg, ModelPart frontLeftLegLower, ModelPart frontLeftFoot, ModelPart frontRightLeg, ModelPart frontRightLegLower, ModelPart frontRightFoot, ModelPart backLeftLeg, ModelPart backLeftLegLower, ModelPart backLeftFoot, ModelPart backLeftPad, ModelPart backRightLeg, ModelPart backRightLegLower, ModelPart backRightFoot, ModelPart backRightPad) {
+        super(torso, frontLeftLeg, frontLeftLegLower, frontLeftFoot, frontRightLeg, frontRightLegLower, frontRightFoot, backLeftLeg, backLeftLegLower, backLeftFoot, backLeftPad, backRightLeg, backRightLegLower, backRightFoot, backRightPad);
     }
 
     @Override

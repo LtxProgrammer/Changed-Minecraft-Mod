@@ -36,5 +36,14 @@
         "criteria": {}
       }
     ]
+  },
+  "changed:taur/back_kick": {
+    "category": "action",
+    "animations": [
+      {
+        "name": "changed:taur/back_kick",
+        "criteria": {}
+      }
+    ]
   }
 }

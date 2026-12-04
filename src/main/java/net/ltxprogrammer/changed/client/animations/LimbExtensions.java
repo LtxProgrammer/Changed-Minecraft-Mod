@@ -7,6 +7,8 @@ import net.ltxprogrammer.changed.Changed;
 import net.ltxprogrammer.changed.client.renderer.animate.bipedal.AbstractBipedalAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.bipedal.AbstractBipedalUnifiedAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.legless.AbstractLeglessAnimator;
+import net.ltxprogrammer.changed.client.renderer.animate.quadrupedal.AbstractQuadrupedalAnimator;
+import net.ltxprogrammer.changed.client.renderer.animate.quadrupedal.AbstractTaurQuadrupedalAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.tail.AbstractTailAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.wing.AbstractWingAnimatorV2;
 import net.ltxprogrammer.changed.client.renderer.animate.wing.BeeWingInitAnimator;
@@ -90,7 +92,7 @@ public class LimbExtensions {
                         };
                     }));
     public static final LimbExtension RIGHT_LEG_PARTS = register("right_leg_parts",
-            LimbExtension.<AbstractBipedalUnifiedAnimator<?,?>>forAnimator(Set.of(Limb.LEFT_LEG), AbstractBipedalUnifiedAnimator.class,
+            LimbExtension.<AbstractBipedalUnifiedAnimator<?,?>>forAnimator(Set.of(Limb.RIGHT_LEG), AbstractBipedalUnifiedAnimator.class,
                     (animator, limb, limbRoot, param) -> {
                         try {
                             int index = Integer.parseInt(param);
@@ -108,6 +110,90 @@ public class LimbExtensions {
                             case "lower" -> animator.rightLegLower;
                             case "foot" -> animator.rightFoot;
                             case "pad" -> animator.rightPad;
+                            default -> null;
+                        };
+                    }));
+    public static final LimbExtension FRONT_LEFT_LEG_PARTS = register("front_left_leg_parts",
+            LimbExtension.<AbstractTaurQuadrupedalAnimator<?,?>>forAnimator(Set.of(Limb.LEFT_LEG), AbstractTaurQuadrupedalAnimator.class,
+                    (animator, limb, limbRoot, param) -> {
+                        try {
+                            int index = Integer.parseInt(param);
+                            return switch (index) {
+                                case 0 -> animator.frontLeftLeg;
+                                case 1 -> animator.frontLeftLegLower;
+                                case 2 -> animator.frontLeftFoot;
+                                default -> null;
+                            };
+                        } catch (Exception ignored) {}
+
+                        return switch (param) {
+                            case "root" -> animator.frontLeftLeg;
+                            case "lower" -> animator.frontLeftLegLower;
+                            case "foot" -> animator.frontLeftFoot;
+                            default -> null;
+                        };
+                    }));
+    public static final LimbExtension FRONT_RIGHT_LEG_PARTS = register("front_right_leg_parts",
+            LimbExtension.<AbstractTaurQuadrupedalAnimator<?,?>>forAnimator(Set.of(Limb.RIGHT_LEG), AbstractTaurQuadrupedalAnimator.class,
+                    (animator, limb, limbRoot, param) -> {
+                        try {
+                            int index = Integer.parseInt(param);
+                            return switch (index) {
+                                case 0 -> animator.frontRightLeg;
+                                case 1 -> animator.frontRightLegLower;
+                                case 2 -> animator.frontRightFoot;
+                                default -> null;
+                            };
+                        } catch (Exception ignored) {}
+
+                        return switch (param) {
+                            case "root" -> animator.frontRightLeg;
+                            case "lower" -> animator.frontRightLegLower;
+                            case "foot" -> animator.frontRightFoot;
+                            default -> null;
+                        };
+                    }));
+    public static final LimbExtension BACK_LEFT_LEG_PARTS = register("back_left_leg_parts",
+            LimbExtension.<AbstractTaurQuadrupedalAnimator<?,?>>forAnimator(Set.of(Limb.LEFT_LEG), AbstractTaurQuadrupedalAnimator.class,
+                    (animator, limb, limbRoot, param) -> {
+                        try {
+                            int index = Integer.parseInt(param);
+                            return switch (index) {
+                                case 0 -> animator.backLeftLeg;
+                                case 1 -> animator.backLeftLegLower;
+                                case 2 -> animator.backLeftFoot;
+                                case 3 -> animator.backLeftPad;
+                                default -> null;
+                            };
+                        } catch (Exception ignored) {}
+
+                        return switch (param) {
+                            case "root" -> animator.backLeftLeg;
+                            case "lower" -> animator.backLeftLegLower;
+                            case "foot" -> animator.backLeftFoot;
+                            case "pad" -> animator.backLeftPad;
+                            default -> null;
+                        };
+                    }));
+    public static final LimbExtension BACK_RIGHT_LEG_PARTS = register("back_right_leg_parts",
+            LimbExtension.<AbstractTaurQuadrupedalAnimator<?,?>>forAnimator(Set.of(Limb.LEFT_LEG), AbstractTaurQuadrupedalAnimator.class,
+                    (animator, limb, limbRoot, param) -> {
+                        try {
+                            int index = Integer.parseInt(param);
+                            return switch (index) {
+                                case 0 -> animator.backRightLeg;
+                                case 1 -> animator.backRightLegLower;
+                                case 2 -> animator.backRightFoot;
+                                case 3 -> animator.backRightPad;
+                                default -> null;
+                            };
+                        } catch (Exception ignored) {}
+
+                        return switch (param) {
+                            case "root" -> animator.backRightLeg;
+                            case "lower" -> animator.backRightLegLower;
+                            case "foot" -> animator.backRightFoot;
+                            case "pad" -> animator.backRightPad;
                             default -> null;
                         };
                     }));

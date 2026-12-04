@@ -3,6 +3,8 @@ package net.ltxprogrammer.changed.ability.active.taur;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
 import net.ltxprogrammer.changed.ability.active.SimpleAbility;
 import net.ltxprogrammer.changed.entity.TransfurCause;
+import net.ltxprogrammer.changed.entity.animation.NoParameters;
+import net.ltxprogrammer.changed.init.ChangedAnimationEvents;
 import net.ltxprogrammer.changed.init.ChangedDamageSources;
 import net.ltxprogrammer.changed.init.ChangedSounds;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
@@ -54,11 +56,20 @@ public class BackKick extends SimpleAbility {
                 (1.0F + (random.nextFloat() - random.nextFloat()) * 0.4F) * (strong ? 1.0f : 1.35f));
     }
 
+    protected void playKickAnimation(IAbstractChangedEntity entity, boolean strong) {
+        ChangedAnimationEvents.broadcastEntityAnimation(
+                entity.getEntity(),
+                ChangedAnimationEvents.TAUR_BACK_KICK.get(),
+                NoParameters.INSTANCE
+        );
+    }
+
     @Override
     public void startUsing(IAbstractChangedEntity entity) {
         super.startUsing(entity);
 
         this.playKickSound(entity, false);
+        this.playKickAnimation(entity, false);
 
         if (entity.getLevel().isClientSide())
             return;
