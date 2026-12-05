@@ -4,7 +4,8 @@
   "flavorId": "changed.ability_tree.digitigrade_mobility.r5.movement.flavor",
   "display": { "icon": { "item": "minecraft:diamond_boots" }, "numeral": 3 },
   "price": {
-    "levels": 2
+    "levels": 5,
+    "groupDiscountLevels": -1
   },
 
   "acquiredEffects": [

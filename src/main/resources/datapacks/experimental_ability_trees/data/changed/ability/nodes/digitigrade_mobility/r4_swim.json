@@ -9,8 +9,7 @@
     "numeral": 2
   },
   "price": {
-    "levels": 2,
-    "groupDiscountLevels": -1
+    "levels": 2
   },
 
   "acquiredEffects": [

@@ -4,7 +4,8 @@
   "flavorId": "changed.ability_tree.digitigrade_mobility.practice3.flavor",
   "display": { "icon": { "item": "minecraft:diamond_leggings" }, "numeral": 3 },
   "price": {
-    "levels": 1
+    "levels": 3,
+    "groupDiscountLevels": -1
   },
 
   "acquiredEffects": [

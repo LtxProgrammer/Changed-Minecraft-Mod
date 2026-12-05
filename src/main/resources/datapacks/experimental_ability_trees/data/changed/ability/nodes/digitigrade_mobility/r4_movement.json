@@ -4,7 +4,7 @@
   "flavorId": "changed.ability_tree.digitigrade_mobility.r4.movement.flavor",
   "display": { "icon": { "item": "minecraft:iron_boots" }, "numeral": 3 },
   "price": {
-    "levels": 2
+    "levels": 3
   },
 
   "acquiredEffects": [

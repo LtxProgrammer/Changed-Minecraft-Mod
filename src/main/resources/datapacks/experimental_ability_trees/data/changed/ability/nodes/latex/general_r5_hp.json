@@ -16,7 +16,7 @@
 		{
 			"type": "changed:attribute_modifier",
 			"attribute": "minecraft:generic.max_health",
-			"factor": 1.1
+			"factor": 0.1
 		}
 	]
 }
