@@ -2,9 +2,11 @@
 	"parent": "changed:latex/general_r4_armor",
 	"titleId": "changed.ability_tree.latex.general.r5.armor",
 	"flavorId": "changed.ability_tree.latex.general.r5.armor.flavor",
-	"display": {
-		"numeral": 3
-	},
+  "display": {
+    "icon": { "item": "minecraft:netherite_chestplate" },
+    "numeral": 3,
+    "frame": "strong"
+  },
 	"price": {
 		"levels": 3,
 		"groupDiscountLevels": -1

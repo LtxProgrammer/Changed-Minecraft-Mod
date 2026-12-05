@@ -2,9 +2,12 @@
 	"parent": "changed:latex/stability1",
 	"titleId": "changed.ability_tree.latex.general.r2.hp",
 	"flavorId": "changed.ability_tree.latex.general.r2.hp.flavor",
-	"display": {
-		"numeral": 2
-	},
+  "display": {
+    "icon": "minecraft:textures/mob_effect/instant_health.png",
+	  "icon_width": 18,
+	  "icon_height": 18,
+    "numeral": 2
+  },
 	"price": {
 		"levels": 2,
 		"groupDiscountLevels": -1

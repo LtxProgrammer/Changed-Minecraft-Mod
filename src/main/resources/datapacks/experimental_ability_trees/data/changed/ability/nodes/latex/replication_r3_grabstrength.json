@@ -2,9 +2,7 @@
 	"parent": "changed:latex/replication_r2_tf",
 	"titleId": "changed.ability_tree.latex.grab.r3_grabstrength",
 	"flavorId": "changed.ability_tree.latex.grab.r3_tf.flavor",
-	"display": {
-		"numeral": 2
-	},
+    "display": { "icon": "changed:textures/gui/nodes/grab.png", "numeral": 2 },
 	"price": {
 		"levels": 2,
 		"groupDiscountLevels": -1

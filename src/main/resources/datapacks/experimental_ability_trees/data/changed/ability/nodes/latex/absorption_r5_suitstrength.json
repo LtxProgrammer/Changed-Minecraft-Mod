@@ -2,9 +2,7 @@
 	"parent": "changed:latex/absorption_r4_suitstrength",
 	"titleId": "changed.ability_tree.latex.replication.r5_suitstrength",
 	"flavorId": "changed.ability_tree.latex.replication.r5_suitstrength.flavor",
-	"display": {
-		"numeral": 3
-	},
+    "display": { "icon": "changed:textures/gui/nodes/depth_compression.png", "numeral": 3 },
 	"price": {
 		"levels": 2,
 		"groupDiscountLevels": -1

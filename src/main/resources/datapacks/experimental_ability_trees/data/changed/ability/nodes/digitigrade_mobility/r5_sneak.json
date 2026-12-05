@@ -2,11 +2,9 @@
   "parent": "changed:digitigrade_mobility/r4_sneak",
   "titleId": "changed.ability_tree.r5.sneak",
   "flavorId": "changed.ability_tree.digitigrade_mobility.r5.sneak.flavor",
-  "display": { 
-	  "numeral": 3 
-  },
+  "display": { "icon": "minecraft:textures/mob_effect/speed.png", "iconWidth": 18, "iconHeight": 18, "numeral": 3 },
   "price": {
-    "levels": 1
+    "levels": 2
   },
 
   "comment": "add detect range reduction",

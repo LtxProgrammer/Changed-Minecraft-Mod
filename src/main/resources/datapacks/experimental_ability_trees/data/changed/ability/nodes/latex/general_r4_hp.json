@@ -2,9 +2,12 @@
 	"parent": "changed:latex/general_r3_hp",
 	"titleId": "changed.ability_tree.latex.general.r4.hp",
 	"flavorId": "changed.ability_tree.latex.general.r4.hp.flavor",
-	"display": {
-		"numeral": 3
-	},
+  "display": {
+    "icon": "minecraft:textures/mob_effect/instant_health.png",
+	  "icon_width": 18,
+	  "icon_height": 18,
+    "numeral": 3
+  },
 	"price": {
 		"levels": 3,
 		"groupDiscountLevels": -1

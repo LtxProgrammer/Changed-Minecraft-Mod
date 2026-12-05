@@ -2,11 +2,12 @@
 	"parent": "changed:latex/general_r4_armor",
 	"titleId": "changed.ability_tree.latex.general.r5.damage",
 	"flavorId": "changed.ability_tree.latex.general.r5.damage.flavor",
-	"display": {
-		"numeral": 3
-	},
+  "display": {
+    "icon": "minecraft:textures/mob_effect/strength.png", "iconWidth": 18, "iconHeight": 18, "numeral": 3,
+    "frame": "strong"
+  },
 	"price": {
-		"levels": 3,
+		"levels": 4,
 		"groupDiscountLevels": -1
 	},
 	"missingEffects": [

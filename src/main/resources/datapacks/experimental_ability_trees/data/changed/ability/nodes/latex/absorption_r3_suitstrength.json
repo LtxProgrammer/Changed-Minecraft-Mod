@@ -2,9 +2,7 @@
 	"parent": "changed:latex/absorption",
 	"titleId": "changed.ability_tree.latex.grab.r3_suitstrength",
 	"flavorId": "changed.ability_tree.latex.grab.r3_suitstrength.flavor",
-	"display": {
-		"numeral": 2
-	},
+    "display": { "icon": "changed:textures/gui/nodes/depth_compression.png", "numeral": 2 },
 	"price": {
 		"levels": 2,
 		"groupDiscountLevels": -1

@@ -2,6 +2,7 @@
   "parent": "changed:latex/grab",
   "titleId": "changed.ability_tree.latex.replication.r2_tf",
   "flavorId": "changed.ability_tree.latex.replication.r2_tf.flavor",
+    "display": { "icon": "changed:textures/abilities/switch_transfur_mode_replication.png", "numeral": 2 },
   "price": {
     "levels": 1,
     "groupDiscountLevels": -1

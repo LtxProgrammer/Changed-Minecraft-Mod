@@ -2,11 +2,14 @@
 	"parent": "changed:latex/general_r2_armor",
 	"titleId": "changed.ability_tree.latex.general.r3.armor",
 	"flavorId": "changed.ability_tree.latex.general.r3.armor.flavor",
-	"display": {
-		"numeral": 2
-	},
+  "display": { "icon": { "item": "minecraft:iron_chestplate" }, "numeral": 2 },
+  "price": {
+    "levels": 1,
+    "groupDiscountLevels": -1
+  },
+
 	"price": {
-		"levels": 3,
+		"levels": 2,
 		"groupDiscountLevels": -1,
 		"items": [{
 			"item": "minecraft:scute",
