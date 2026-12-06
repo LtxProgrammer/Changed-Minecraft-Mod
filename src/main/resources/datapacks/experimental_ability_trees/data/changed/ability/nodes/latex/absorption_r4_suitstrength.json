@@ -1,0 +1,19 @@
+{
+	"parent": "changed:latex/absorption_r3_suitstrength",
+	"titleId": "changed.ability_tree.latex.replication.r4_suitstrength",
+	"flavorId": "changed.ability_tree.latex.replication.r4_suitstrength.flavor",
+    "display": { "icon": "changed:textures/gui/nodes/depth_compression.png", "numeral": 2 },
+	"price": {
+		"levels": 5,
+		"groupDiscountLevels": -2
+	},
+
+	"missingEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "changed:suit_hold_strength",
+			"method": "add",
+			"factor": -0.5
+		}
+	]
+}

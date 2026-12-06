@@ -1,0 +1,17 @@
+{
+	"parent": "changed:latex/replication_r4_grabstrength",
+	"titleId": "changed.ability_tree.latex.grab.r5_grabstrength",
+	"flavorId": "changed.ability_tree.latex.grab.r5_grabstrength.flavor",
+    "display": { "icon": "changed:textures/gui/nodes/grab.png", "numeral": 3 },
+	"price": {
+		"levels": 30
+	},
+
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "changed:grab_hold_strength",
+			"factor": 0.30
+		}
+	]
+}

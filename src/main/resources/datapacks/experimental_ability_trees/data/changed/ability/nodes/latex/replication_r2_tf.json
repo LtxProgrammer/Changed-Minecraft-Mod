@@ -1,0 +1,25 @@
+{
+  "parent": "changed:latex/grab",
+  "titleId": "changed.ability_tree.latex.replication.r2_tf",
+  "flavorId": "changed.ability_tree.latex.replication.r2_tf.flavor",
+    "display": { "icon": "changed:textures/abilities/switch_transfur_mode_replication.png", "numeral": 1 },
+  "price": {
+    "levels": 2,
+    "groupDiscountLevels": -2
+  },
+
+  "missingEffects": [
+	{
+		"type": "changed:attribute_modifier",
+		"attribute": "changed:transfur_damage",
+		"method": "add",
+		"factor": -1.0
+	},
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "changed:grab_hold_strength",
+			"method": "add",
+			"factor": -0.3
+		}
+  ]
+}

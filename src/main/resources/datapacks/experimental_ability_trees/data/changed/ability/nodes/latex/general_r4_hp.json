@@ -1,0 +1,27 @@
+{
+	"parent": "changed:latex/general_r3_hp",
+	"titleId": "changed.ability_tree.latex.general.r4.hp",
+	"flavorId": "changed.ability_tree.latex.general.r4.hp.flavor",
+  "display": {
+    "icon": "minecraft:textures/mob_effect/instant_health.png",
+	  "icon_width": 18,
+	  "icon_height": 18,
+    "numeral": 4
+  },
+	"price": {
+		"levels": 7,
+		"groupDiscountLevels": -2,
+		"items": [{
+			"item": "minecraft:golden_apple",
+			"groupDiscounted": false
+		}]
+	},
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.max_health",
+			"method": "add",
+			"factor": 2.0
+		}
+	]
+}

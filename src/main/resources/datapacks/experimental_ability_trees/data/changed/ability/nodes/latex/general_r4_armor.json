@@ -1,0 +1,23 @@
+{
+	"parent": "changed:latex/general_r3_armor",
+	"titleId": "changed.ability_tree.latex.general.r4.armor",
+	"flavorId": "changed.ability_tree.latex.general.r4.armor.flavor",
+  "display": { "icon": { "item": "minecraft:diamond_chestplate" }, "numeral": 3},
+  "price": {
+    "levels": 1,
+    "groupDiscountLevels": -1
+  },
+
+	"price": {
+		"levels": 5,
+		"groupDiscountLevels": -2
+	},
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.armor",
+			"method": "add",
+			"factor": 2.0
+		}
+	]
+}

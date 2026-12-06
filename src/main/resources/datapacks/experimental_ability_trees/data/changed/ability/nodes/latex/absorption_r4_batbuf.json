@@ -1,0 +1,26 @@
+{
+	"parent": "changed:latex/absorption_r3_suitstrength",
+	"titleId": "changed.ability_tree.latex.grab.r4_batbuf",
+	"flavorId": "changed.ability_tree.latex.grab.r4_batbuf.flavor",
+  "display": {
+	  "frame": "strong",
+	  "icon": {"item": "changed:orange" }
+  },
+	"price": {
+		"levels": 10,
+		"groupDiscountLevels": -5,
+		"items": [{
+			"item": "changed:orange",
+			"groupDiscounted": false
+		}]
+	},
+	"comment": "add bat_buf ability",
+
+	"acquiredEEffects": [
+		{
+			"type": "changed:enable_feature",
+			"feature": "changed:transfur/aftertaste",
+			"factor": 2.0
+		}
+	]
+}

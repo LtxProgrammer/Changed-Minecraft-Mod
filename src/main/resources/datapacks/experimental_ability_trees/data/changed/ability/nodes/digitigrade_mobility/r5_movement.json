@@ -1,0 +1,18 @@
+{
+  "parent": "changed:digitigrade_mobility/r4_movement",
+  "titleId": "changed.ability_tree.r5.movement",
+  "flavorId": "changed.ability_tree.digitigrade_mobility.r5.movement.flavor",
+  "display": { "icon": { "item": "minecraft:diamond_boots" }, "numeral": 3 },
+  "price": {
+    "levels": 5,
+    "groupDiscountLevels": -1
+  },
+
+  "acquiredEffects": [
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "minecraft:generic.movement_speed",
+      "factor": 0.06
+    }
+  ]
+}

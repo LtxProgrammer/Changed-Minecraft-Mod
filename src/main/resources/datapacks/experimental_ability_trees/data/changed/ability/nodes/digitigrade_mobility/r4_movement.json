@@ -1,0 +1,17 @@
+{
+  "parent": "changed:digitigrade_mobility/r3_movement",
+  "titleId": "changed.ability_tree.r4.movement",
+  "flavorId": "changed.ability_tree.digitigrade_mobility.r4.movement.flavor",
+  "display": { "icon": { "item": "minecraft:iron_boots" }, "numeral": 3 },
+  "price": {
+    "levels": 3
+  },
+
+  "acquiredEffects": [
+    {
+      "type": "changed:attribute_modifier",
+      "attribute": "minecraft:generic.movement_speed",
+      "factor": 0.04
+    }
+  ]
+}

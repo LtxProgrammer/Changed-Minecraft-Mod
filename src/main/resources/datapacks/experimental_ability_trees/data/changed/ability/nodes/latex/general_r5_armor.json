@@ -1,0 +1,38 @@
+{
+	"parent": "changed:latex/general_r4_armor",
+	"titleId": "changed.ability_tree.latex.general.r5.armor",
+	"flavorId": "changed.ability_tree.latex.general.r5.armor.flavor",
+  "display": {
+    "icon": { "item": "minecraft:netherite_chestplate" },
+    "numeral": 4,
+    "frame": "strong"
+  },
+	"price": {
+		"levels": 20,
+		"groupDiscountLevels": -1,
+		"items": [
+			{
+				"item": "minecraft:diamond_chestplate",
+				"groupDiscounted": true
+			},
+			{
+				"item": "minecraft:golden_apple",
+				"groupDiscounted": false
+			}
+		]
+	},
+	"acquiredEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.armor",
+			"method": "add",
+			"factor": 4.0
+		},
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.armor_toughness",
+			"method": "add",
+			"factor": 2.0
+		}
+	]
+}

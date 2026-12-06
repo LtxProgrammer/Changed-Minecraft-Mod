@@ -1,0 +1,27 @@
+{
+	"parent": "changed:latex/general_r2_hp",
+	"titleId": "changed.ability_tree.latex.general.r3.hp",
+	"flavorId": "changed.ability_tree.latex.general.r3.hp.flavor",
+  "display": {
+    "icon": "minecraft:textures/mob_effect/instant_health.png",
+	  "icon_width": 18,
+	  "icon_height": 18,
+    "numeral": 3
+  },
+	"price": {
+		"levels": 3,
+		"groupDiscountLevels": -1,
+		"items": [{
+			"item": "minecraft:golden_carrot",
+			"groupDiscounted": true
+		}]
+	},
+	"missingEffects": [
+		{
+			"type": "changed:attribute_modifier",
+			"attribute": "minecraft:generic.max_health",
+			"method": "add",
+			"factor": -2.0
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"parent": "changed:latex/absorption_r4_batbuf",
+	"titleId": "changed.ability_tree.latex.grab.r5_aftertaste",
+	"flavorId": "changed.ability_tree.latex.grab.r5_aftertaste.flavor",
+  "display": { "icon": { "item": "changed:dried_orange" } },
+	"price": {
+		"levels": 20,
+		"groupDiscountLevels": -1
+	},
+	"comment": "add bat_buf ability",
+
+	"acquiredEEffects": [
+		{
+			"type": "changed:enable_feature",
+			"feature": "changed:transfur/aftertaste",
+			"factor": 3.0
+		}
+	]
+}
