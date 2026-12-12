@@ -54,6 +54,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.util.GoalUtils;
+import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
@@ -83,7 +84,7 @@ import java.util.function.Predicate;
 
 import static net.ltxprogrammer.changed.entity.variant.TransfurVariant.findEntityTransfurVariant;
 
-public abstract class ChangedEntity extends Monster implements EntityShape.Provider, TamableLatexEntity {
+public abstract class ChangedEntity extends Monster implements EntityShape.Provider, TamableLatexEntity, FlyingAnimal {
     public static final int OWNER_HOSTILE_DURATION_TICKS = 600;
 
     protected static final UUID DEPTH_COMPRESSION_SCALE_UUID = UUID.fromString("cecab49a-6858-4bae-afe9-ccbb887aea82");
@@ -1085,7 +1086,7 @@ public abstract class ChangedEntity extends Monster implements EntityShape.Provi
             this.crouchAmount = 0.0F;
         }
 
-        if (this.isFlying()) {
+        if (this.isActiveFlying()) {
             this.flyAmount = Math.min(1.0F, this.flyAmount + 0.15F);
         } else {
             this.flyAmount = Math.max(0.0F, this.flyAmount - 0.15F);
@@ -1351,7 +1352,12 @@ public abstract class ChangedEntity extends Monster implements EntityShape.Provi
         this.entityData.set(DATA_CHANGED_ENTITY_FLAGS, (byte)(flags ^ givenFlag));
     }
 
+    @Override
     public boolean isFlying() {
+        return isActiveFlying();
+    }
+
+    public boolean isActiveFlying() {
         return getChangedEntityFlag(FLAG_IS_FLYING);
     }
 
