@@ -1086,7 +1086,7 @@ public abstract class ChangedEntity extends Monster implements EntityShape.Provi
             this.crouchAmount = 0.0F;
         }
 
-        if (this.isActiveFlying()) {
+        if (this.isFlying()) {
             this.flyAmount = Math.min(1.0F, this.flyAmount + 0.15F);
         } else {
             this.flyAmount = Math.max(0.0F, this.flyAmount - 0.15F);
@@ -1354,10 +1354,6 @@ public abstract class ChangedEntity extends Monster implements EntityShape.Provi
 
     @Override
     public boolean isFlying() {
-        return isActiveFlying();
-    }
-
-    public boolean isActiveFlying() {
         return getChangedEntityFlag(FLAG_IS_FLYING);
     }
 
