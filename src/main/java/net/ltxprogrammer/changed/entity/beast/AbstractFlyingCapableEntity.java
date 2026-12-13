@@ -62,6 +62,9 @@ public abstract class AbstractFlyingCapableEntity extends ChangedEntity implemen
     }
 
     @Override
+    public boolean isFlying() {return super.isFlying();}
+
+    @Override
     public float getFlyingSpeed() {
         if (this.getUnderlyingPlayer() != null) {
             return super.getFlyingSpeed();
