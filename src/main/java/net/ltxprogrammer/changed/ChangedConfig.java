@@ -135,6 +135,8 @@ public class ChangedConfig {
         public final WrappedConfig<AbilityRegressConfig> regressOnDeath;
         public final WrappedConfig<AbilityRegressConfig> regressOnUntf;
 
+        public final ForgeConfigSpec.ConfigValue<Boolean> changedEntitySpawnEnabled;
+
         public Server(ForgeConfigSpec.Builder builder) {
             builder.comment("Should transfurred players have a nametag");
             showTFNametags = builder.define("showTFNametags", true);
@@ -172,6 +174,11 @@ public class ChangedConfig {
 
             regressOnDeath = AbilityRegressConfig.createConfig(builder, "abilityRegressOnDeath", AbilityRegressConfig.DEFAULT);
             regressOnUntf = AbilityRegressConfig.createConfig(builder, "abilityRegressOnUntf", AbilityRegressConfig.DEFAULT);
+
+            builder.comment("Master switch for disabling latex spawns");
+            builder.comment("Note: Might not work for entities from addon mods, if the author overrides spawn checking method");
+            builder.comment("Default: true");
+            changedEntitySpawnEnabled = builder.define("changedEntitySpawnEnabled", true);
         }
 
         public Stream<RegistryElementPredicate<Block>> getBlacklistedCoverBlocks() {

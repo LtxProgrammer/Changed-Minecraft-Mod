@@ -3,6 +3,7 @@ package net.ltxprogrammer.changed.entity;
 import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.ltxprogrammer.changed.Changed;
 import net.ltxprogrammer.changed.ability.AbstractAbility;
 import net.ltxprogrammer.changed.ability.AbstractAbilityInstance;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
@@ -532,6 +533,9 @@ public abstract class ChangedEntity extends Monster implements EntityShape.Provi
     }
 
     public static <T extends ChangedEntity> boolean checkEntitySpawnRules(EntityType<T> entityType, ServerLevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource random) {
+        if( !Changed.config.server.changedEntitySpawnEnabled.get()) {
+            return false;
+        }
         if (pos.getY() < world.getSeaLevel() - 10)
             return false;
         if (!checkSpawnBlock(world, reason, pos))
